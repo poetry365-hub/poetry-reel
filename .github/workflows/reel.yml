@@ -1,0 +1,16 @@
+name: Poetry Reel
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 15 * * *"   # 6 PM Bahrain
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core libfribidi0
+      - run: python3 -m venv v && v/bin/pip install Pillow && v/bin/python make_reel.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: reel.mp4
