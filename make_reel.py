@@ -14,7 +14,8 @@ POEMS = [
   "आज अलि गाह्रो होला,", "भोलि पक्कै राम्रो हुन्छ,",
   "यही भन्दै आफ्नो मनलाई", "हरेक रात बुझाएको छु।"]),
 ]
-title, lines = random.choice(POEMS)
+import datetime
+title, lines = POEMS[datetime.date.today().toordinal() % len(POEMS)]
 W,H=1080,1920; r=random.Random(11)
 img=Image.new("RGB",(W,H)); d=ImageDraw.Draw(img)
 stops=[(0,(22,32,66)),(0.38,(66,62,104)),(0.60,(188,112,112)),(0.74,(244,176,118)),(1,(250,205,140))]
